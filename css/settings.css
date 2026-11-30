@@ -1,0 +1,199 @@
+/* Copyright (C) 2026 miculpionier <https://miculpionier.ro> */
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Window layout editor, wallpapers and settings */
+/* Window button layout editor, as in Window Manager > Style */
+.layout-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.layout-row {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  align-items: center;
+  gap: 8px;
+}
+.layout-label {
+  color: var(--gtk-dim);
+}
+.layout-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 2px 4px;
+  border: 1px solid var(--frame);
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(#ffffff, #ffffff 1px, #ececec 1px, #dfdfdf);
+  --wbtn-fg: #5f5f5f;
+  color: #686868;
+}
+:root[data-theme="dark"] .layout-titlebar {
+  background: linear-gradient(#414343, #414343 1px, #3b3e3f 1px, #3b3e3f);
+  --wbtn-fg: #e5e5e5;
+  color: #ffffff;
+}
+:root[data-theme="contrast"] .layout-titlebar {
+  background: #ffff00;
+  --wbtn-fg: #000000;
+  color: #000000;
+}
+.layout-title {
+  flex: 1 1 auto;
+  text-align: center;
+  font-weight: 700;
+  font-size: var(--title-size);
+}
+.layout-zone {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 28px;
+  min-height: 28px;
+  border: 1px dashed transparent;
+  border-radius: 3px;
+}
+.layout-zone.hidden {
+  min-height: 32px;
+  padding: 2px 4px;
+  border-color: var(--gtk-border);
+  background: var(--gtk-bg);
+  --wbtn-fg: var(--gtk-fg);
+}
+.layout-zone.over {
+  border-color: var(--selected);
+  background: color-mix(in srgb, var(--selected) 15%, transparent);
+}
+.layout-chip {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  cursor: var(--cur-move);
+}
+.layout-chip:hover {
+  border-color: var(--gtk-border);
+  background: rgba(127, 127, 127, 0.2);
+}
+.layout-chip.dragging {
+  opacity: 0.4;
+}
+.layout-chip .wbtn-glyph {
+  inset: 4px;
+}
+.layout-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.layout-table th,
+.layout-table td {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--gtk-border);
+  text-align: left;
+}
+.shortcut-capture.listening {
+  border-color: var(--selected);
+  background: color-mix(in srgb, var(--selected) 20%, var(--gtk-base));
+}
+/* Desktop wallpapers */
+/* With 22 wallpapers the picker scrolls inside the dialog. */
+.wall-picker .gtk-hint {
+  margin-bottom: 8px;
+}
+.wall-picker {
+  max-height: min(60vh, 520px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.wall-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 8px;
+}
+.wall {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  font-size: calc(var(--ui-font) - 1px);
+}
+.wall img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 2px;
+}
+.wall:hover {
+  background: rgba(127, 127, 127, 0.15);
+}
+.wall.selected {
+  border-color: var(--selected);
+}
+/* Settings Manager */
+.settings-manager {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.sm-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--gtk-border);
+  background: var(--gtk-bg);
+}
+.sm-search {
+  flex: 1 1 auto;
+}
+.sm-groups {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  background: var(--gtk-base);
+}
+.sm-title {
+  margin: 0 0 6px;
+  font-size: var(--ui-font);
+}
+.sm-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 4px;
+}
+.sm-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 4px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  font-size: calc(var(--ui-font) - 1px);
+}
+.sm-item:hover {
+  background: color-mix(in srgb, var(--selected) 15%, transparent);
+  border-color: color-mix(in srgb, var(--selected) 40%, transparent);
+}
+.settings-manager > .dialog-buttons {
+  padding: 8px 12px;
+  border-top: 1px solid var(--gtk-border);
+}
+.empty-note {
+  margin: 0;
+  color: var(--gtk-dim);
+  text-align: center;
+}

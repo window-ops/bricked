@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!--
+  Bricked: a series of aggressive terminal warnings
+  Copyright (C) 2026 miculpionier <https://miculpionier.ro>
+  SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="author" content="miculpionier">
+    <meta name="description" content="A small game about aggressive terminal warnings, on a simulated Xfce desktop.">
+    <title>Bricked: a series of aggressive terminal warnings</title>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the windows</a>
+    <header id="panel-top" class="xfce-panel-top" aria-label="Top panel"></header>
+    <main id="main" class="desktop" tabindex="-1">
+      <h1 class="sr-only">Bricked</h1>
+      <div id="desktop-icons" class="desktop-icons" role="group" aria-label="Desktop"></div>
+      <div id="wm-layer" class="wm-layer"></div>
+    </main>
+    <nav id="panel-dock" class="xfce-dock" aria-label="Dock"></nav>
+    <div id="status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+    <noscript>
+      <div class="noscript-brick" role="alert">
+        <svg class="noscript-icon" viewBox="0 0 64 56" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false">
+          <path d="M32 3 L61 53 H3 Z" fill="#e53935" stroke="#e53935" stroke-width="5" stroke-linejoin="round"/>
+          <rect x="29.5" y="18" width="5" height="20" rx="2" fill="#000000"/>
+          <circle cx="32" cy="45" r="3" fill="#000000"/>
+        </svg>
+        <h1 class="noscript-title">Your device is corrupt. It can't be trusted and may not work properly.</h1>
+        <p>JavaScript is turned off in this browser, and every warning in this game runs on it.</p>
+        <p>Turn on JavaScript, then reload the page to continue.</p>
+        <p class="noscript-small">ID: BRICKED-BETA-NOJS</p>
+      </div>
+    </noscript>
+    <script src="js/core/util.js"></script>
+    <script src="js/core/doc.js"></script>
+    <script src="js/core/settings.js"></script>
+    <script src="js/core/apply.js"></script>
+    <script src="js/data/levels.js"></script>
+    <script src="js/data/levels2.js"></script>
+    <script src="js/data/license-text.js"></script>
+    <script src="js/data/files.js"></script>
+    <script src="js/desktop/menu.js"></script>
+    <script src="js/desktop/wm.js"></script>
+    <script src="js/desktop/panel.js"></script>
+    <script src="js/apps/shell.js"></script>
+    <script src="js/apps/terminal.js"></script>
+    <script src="js/apps/thunar.js"></script>
+    <script src="js/apps/mousepad.js"></script>
+    <script src="js/apps/dialogs.js"></script>
+    <script src="js/apps/bricking.js"></script>
+    <script src="js/apps/settings-ui.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,322 @@
+/* Copyright (C) 2026 miculpionier <https://miculpionier.ro> */
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* GTK dialogs and About windows */
+/* GTK dialogs */
+.gtk-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(100vh - 120px);
+  padding: 12px;
+  overflow-y: auto;
+  font-size: var(--ui-font);
+}
+.gtk-dialog > p,
+.gtk-dialog > h2 {
+  margin: 0;
+}
+/* GTK notebook */
+.gtk-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-bottom: -12px;
+  border-bottom: 1px solid var(--gtk-border);
+}
+.gtk-tab {
+  min-height: 28px;
+  margin-bottom: -1px;
+  padding: 4px 12px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+  background: transparent;
+  color: var(--gtk-dim);
+}
+.gtk-tab:hover {
+  color: var(--gtk-fg);
+}
+.gtk-tab[aria-selected="true"] {
+  border-color: var(--gtk-border);
+  background: var(--gtk-base);
+  color: var(--gtk-fg);
+  box-shadow: inset 0 2px 0 var(--selected);
+}
+/* All pages share one grid cell, so the dialog keeps the size of its largest page */
+.gtk-pages {
+  display: grid;
+  min-height: 0;
+  padding: 12px;
+  border: 1px solid var(--gtk-border);
+  border-top: 0;
+  background: var(--gtk-base);
+}
+.gtk-tabs[hidden] + .gtk-pages,
+.gtk-dialog > .gtk-pages:first-child {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.gtk-page {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 0;
+}
+.gtk-page.inactive {
+  visibility: hidden;
+}
+.gtk-page:focus {
+  outline: none;
+}
+/* GTK frame: a bold label with its contents indented, and no border */
+.gtk-frame {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.gtk-frame > legend {
+  float: left;
+  width: 100%;
+  margin: 0 0 6px;
+  padding: 0;
+  font-weight: 700;
+}
+.gtk-frame-body {
+  clear: both;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 12px;
+}
+.gtk-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 0;
+}
+.gtk-row.grid {
+  display: grid;
+  grid-template-columns: minmax(9rem, 40%) 1fr;
+}
+.gtk-row.grid > select,
+.gtk-row.grid > input {
+  justify-self: start;
+  max-width: 100%;
+}
+.gtk-row input[type="radio"],
+.gtk-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 4px;
+  accent-color: var(--selected);
+}
+.gtk-row-hint {
+  flex-basis: 100%;
+  padding-left: 32px;
+  color: var(--gtk-dim);
+  font-size: calc(var(--ui-font) - 1px);
+}
+.gtk-hint {
+  margin: 0;
+  color: var(--gtk-dim);
+  font-size: calc(var(--ui-font) - 1px);
+}
+/* A field error inside a dialog, such as an invalid username. */
+.gtk-error {
+  margin: 0;
+  color: var(--red);
+  font-weight: bold;
+  font-size: calc(var(--ui-font) - 1px);
+}
+.gtk-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.gtk-range input {
+  flex: 1 1 auto;
+  min-width: 6rem;
+  accent-color: var(--selected);
+}
+.gtk-value {
+  min-width: 4ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.comp-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 24px;
+}
+.comp-options.disabled {
+  color: var(--gtk-dim);
+}
+.gtk-dialog input[type="text"],
+.gtk-dialog input[type="search"],
+.gtk-dialog input[type="number"],
+.gtk-dialog select,
+.settings-manager input[type="text"] {
+  min-height: 28px;
+  padding: 3px 6px;
+  border: 1px solid var(--gtk-border);
+  border-radius: 3px;
+  background: var(--gtk-base);
+  color: var(--gtk-fg);
+  font: inherit;
+}
+.gtk-dialog input[type="text"] {
+  flex: 1 1 12rem;
+}
+.gtk-btn {
+  min-height: 28px;
+  padding: 3px 14px;
+  border: 1px solid var(--gtk-border);
+  border-radius: 3px;
+  background: linear-gradient(rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.06)), var(--gtk-bg);
+}
+.gtk-btn:hover {
+  background: var(--gtk-base);
+}
+.gtk-btn.default {
+  border-color: var(--selected);
+}
+.gtk-btn.destructive {
+  border-color: #c01c28;
+  background: #c01c28;
+  color: #ffffff;
+}
+.gtk-btn.destructive:hover {
+  background: #a51d2d;
+}
+.gtk-btn.small {
+  min-height: 24px;
+  padding: 2px 8px;
+}
+.gtk-btn:disabled {
+  opacity: 0.5;
+  cursor: var(--cur-default);
+}
+.dialog-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.dialog-buttons .left {
+  margin-right: auto;
+}
+.message .message-title {
+  font-weight: 700;
+  font-size: calc(var(--ui-font) + 2px);
+}
+/* About */
+.about {
+  align-items: center;
+  text-align: center;
+}
+.about h2 {
+  font-size: calc(var(--ui-font) + 6px);
+}
+.about a {
+  color: #1a5fb4;
+}
+:root[data-theme="dark"] .about a {
+  color: #78aeed;
+}
+:root[data-theme="contrast"] .about a {
+  color: #ffff00;
+}
+.credits {
+  border-collapse: collapse;
+  color: var(--gtk-fg);
+  font-size: calc(var(--ui-font) - 1px);
+  text-align: left;
+}
+.credits caption {
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+.credits th,
+.credits td {
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--gtk-border);
+  vertical-align: top;
+}
+.credits thead th {
+  color: var(--gtk-dim);
+  font-weight: 400;
+}
+.credits tbody th {
+  font-weight: 400;
+  color: var(--gtk-dim);
+}
+.system-about {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.system-about-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.system-about-header .icon {
+  flex: none;
+}
+.system-about h2 {
+  margin: 0;
+}
+.system-about-subtitle,
+.system-about-intro {
+  margin: 0;
+}
+.system-about-subtitle {
+  color: var(--gtk-dim);
+}
+.system-facts {
+  display: grid;
+  grid-template-columns: minmax(110px, auto) minmax(0, 1fr);
+  gap: 7px 14px;
+  margin: 0;
+}
+.system-facts dt {
+  color: var(--gtk-dim);
+}
+.system-facts dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+/* Bricking sequence (js/apps/bricking.js): a text console, a firmware
+   splash, GRUB and a debian-installer (newt) screen, all sized so that 80
+   columns and 25 rows fit the viewport. */
+.brick {
+  --vt: clamp(9px, min(calc((100vw - 16px) / 49), calc((100vh - 16px) / 31.5)), 20px);
+  position: fixed;
+  z-index: 12000;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+  color: #aaa;
+  font: var(--vt)/1.25 var(--mono);
+  font-variant-ligatures: none;
+  cursor: var(--cur-default);
+  opacity: 0;
+  transition: opacity 0.5s linear;
+}
+.brick:focus {
+  outline: none;
+}
+/* The screens draw their own selection, so the desktop's keyboard focus
+   ring never shows here. */
+:root.kbd .brick :focus-visible,
+.brick :focus {
+  outline: none;
+}
+/* Console text can be selected and copied. */

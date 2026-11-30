@@ -1,0 +1,324 @@
+/* Theme variables, base rules, focus and no-script state */
+/*
+  Bricked: a series of aggressive terminal warnings
+  Copyright (C) 2026 miculpionier <https://miculpionier.ro>
+  SPDX-License-Identifier: GPL-3.0-or-later
+  Xfce desktop with the Greybird theme, xfce4-terminal with the Tango
+  palette, light and dark. Window decoration images are in xfwm4.css.
+*/
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/JetBrainsMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/JetBrainsMono-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+/* Theme variables */
+:root {
+  --mono: "JetBrains Mono", ui-monospace, "DejaVu Sans Mono", monospace;
+  --ui: "Noto Sans", "DejaVu Sans", Cantarell, "Segoe UI", Arial, sans-serif;
+  --panel-h: 26px;
+  --panel-bg: #2f3233;
+  --panel-fg: #e5e5e5;
+  --panel-border: #1d1f1f;
+  --selected: #2a76c6;
+  --selected-fg: #ffffff;
+  --focus: #398ee7;
+  /* Native system cursor keywords are the fallback and the selectable alternative. */
+  --cur-default: default;
+  --cur-text: text;
+  --cur-pointer: pointer;
+  --cur-move: move;
+  --cur-nwse: nwse-resize;
+  --cur-not-allowed: not-allowed;
+  --ui-font: 14px;
+  --title-size: 12px;
+  --desk-icon: 48px;
+  --wallpaper: url("../backgrounds/xfce-x.svg");
+  --inactive-opacity: 1;
+  --move-opacity: 1;
+  --resize-opacity: 1;
+  --popup-opacity: 1;
+  --term-alpha: 100%;
+}
+:root[data-cursor-theme="adwaita"] {
+  /* Adwaita cursors, 24 px, with their hotspots. */
+  --cur-default: url("../cursors/default.png") 2 0, default;
+  --cur-text: url("../cursors/text.png") 10 11, text;
+  --cur-pointer: url("../cursors/pointer.png") 6 4, pointer;
+  --cur-move: url("../cursors/move.png") 11 10, move;
+  --cur-nwse: url("../cursors/nwse-resize.png") 10 10, nwse-resize;
+  --cur-not-allowed: url("../cursors/not-allowed.png") 11 11, not-allowed;
+}
+/* Sharper cursors on high density screens, where image-set is supported */
+@supports (cursor: image-set(url("../cursors/default.png") 1x) 2 0, default) {
+  :root[data-cursor-theme="adwaita"] {
+    --cur-default: image-set(url("../cursors/default.png") 1x, url("../cursors/2x/default.png") 2x) 2 0, default;
+    --cur-text: image-set(url("../cursors/text.png") 1x, url("../cursors/2x/text.png") 2x) 10 11, text;
+    --cur-pointer: image-set(url("../cursors/pointer.png") 1x, url("../cursors/2x/pointer.png") 2x) 6 4, pointer;
+    --cur-move: image-set(url("../cursors/move.png") 1x, url("../cursors/2x/move.png") 2x) 11 10, move;
+    --cur-nwse: image-set(url("../cursors/nwse-resize.png") 1x, url("../cursors/2x/nwse-resize.png") 2x) 10 10, nwse-resize;
+  }
+}
+.app-toast {
+  position: fixed;
+  z-index: 10001;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: min(560px, calc(100vw - 32px));
+  padding: 12px 16px;
+  border: 1px solid var(--gtk-border, #666);
+  border-radius: 6px;
+  background: var(--gtk-bg, #2f3233);
+  color: var(--gtk-fg, #eee);
+  box-shadow: 0 4px 18px #0008;
+  font: 14px/1.45 var(--ui);
+}
+.app-toast[hidden] { display: none; }
+.app-toast-action {
+  flex: none;
+  padding: 5px 9px;
+  border: 1px solid var(--gtk-border, #888);
+  border-radius: 4px;
+  background: var(--selected, #2a76c6);
+  color: var(--selected-fg, #fff);
+  font: inherit;
+  cursor: pointer;
+}
+:root[data-theme="light"] {
+  --gtk-bg: #ececec;
+  --gtk-base: #fcfcfc;
+  --gtk-fg: #3c3c3c;
+  --gtk-dim: #5e5e5e;
+  --gtk-border: #a8a8a8;
+  --term-bg: #ffffff;
+  --term-fg: #1e1e1e;
+  --bright: #000000;
+  --dim: #5c5c5c;
+  --red: #a40000;
+  --green: #2f6a00;
+  --yellow: #7a5c00;
+  --blue: #204a87;
+  --cyan: #046b6d;
+  --term-sel-bg: #204a87;
+  --term-sel-fg: #ffffff;
+  --frame: #939393;
+  color-scheme: light;
+}
+:root[data-theme="contrast"] {
+  --gtk-bg: #000000;
+  --gtk-base: #000000;
+  --gtk-fg: #ffffff;
+  --gtk-dim: #e0e0e0;
+  --gtk-border: #ffffff;
+  --term-bg: #000000;
+  --term-fg: #ffffff;
+  --bright: #ffffff;
+  --dim: #e0e0e0;
+  --red: #ff7070;
+  --green: #66ff66;
+  --yellow: #ffff00;
+  --blue: #8fb8ff;
+  --cyan: #66ffff;
+  --term-sel-bg: #ffff00;
+  --term-sel-fg: #000000;
+  --frame: #ffffff;
+  --selected: #ffff00;
+  --selected-fg: #000000;
+  --focus: #ffff00;
+  --panel-bg: #000000;
+  --panel-fg: #ffffff;
+  --panel-border: #ffffff;
+  color-scheme: dark;
+}
+:root[data-theme="dark"] {
+  --gtk-bg: #3b3e3f;
+  --gtk-base: #2b2e2f;
+  --gtk-fg: #e5e5e5;
+  --gtk-dim: #b8b8b8;
+  --gtk-border: #1f2122;
+  --term-bg: #000000;
+  --term-fg: #e5e5e5;
+  --bright: #ffffff;
+  --dim: #9a9a95;
+  --red: #ef2929;
+  --green: #8ae234;
+  --yellow: #fce94f;
+  --blue: #729fcf;
+  --cyan: #34e2e2;
+  --term-sel-bg: #d3d7cf;
+  --term-sel-fg: #000000;
+  --frame: #1d1f1f;
+  color-scheme: dark;
+}
+/* Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+html,
+body {
+  cursor: var(--cur-default);
+}
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  background: #1b2a3a var(--wallpaper) center / cover no-repeat fixed;
+  color: var(--gtk-fg);
+  font-family: var(--ui);
+  font-size: var(--ui-font);
+}
+[hidden] {
+  display: none !important;
+}
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 9999;
+  padding: 0.5rem 0.9rem;
+  background: var(--selected);
+  color: var(--selected-fg);
+  font-weight: 700;
+}
+.skip-link:focus {
+  top: 0.5rem;
+}
+:focus,
+:focus-visible {
+  outline: none;
+}
+/* Focus rings appear only after keyboard navigation, as in GTK. */
+:root.kbd :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: var(--cur-default);
+}
+.icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex: 0 0 auto;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+/* Desktop chrome never selects text, and nothing selects while a window moves. */
+.xfce-panel-top,
+.xfce-dock,
+.desktop-icons,
+.xfwm-titlebar,
+.menu-popup,
+.term-menubar,
+.term-tabs,
+.gtk-tabs,
+.thunar-toolbar,
+.thunar-places,
+.thunar-view,
+.thunar-status,
+.mousepad-status {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+:root.wm-dragging,
+:root.wm-dragging *,
+:root.wm-resizing,
+:root.wm-resizing * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+:root.wm-dragging,
+:root.wm-dragging * {
+  cursor: var(--cur-move) !important;
+}
+:root.wm-resizing,
+:root.wm-resizing * {
+  cursor: var(--cur-nwse) !important;
+}
+a {
+  cursor: var(--cur-pointer);
+}
+input[type="text"],
+input[type="number"],
+textarea {
+  cursor: var(--cur-text);
+}
+button:disabled,
+.menu-item.disabled {
+  cursor: var(--cur-default);
+}
+/* No JavaScript: the Android verified boot RED state screen, adapted */
+.noscript-brick {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  background: #000000;
+  color: #ffffff;
+  font-family: Roboto, var(--ui);
+  font-size: 18px;
+  line-height: 1.45;
+  text-align: left;
+}
+.noscript-brick > * {
+  width: 100%;
+  max-width: 30rem;
+  margin: 0 auto;
+}
+.noscript-icon {
+  display: block;
+  width: 56px;
+  height: 49px;
+  margin-inline: auto !important;
+}
+.noscript-title {
+  font-size: 22px;
+  font-weight: 400;
+}
+.noscript-brick a {
+  color: #8ab4f8;
+}
+.noscript-small {
+  margin-top: 8px !important;
+  color: #9aa0a6;
+  font-size: 13px;
+}

@@ -1,0 +1,601 @@
+/* Copyright (C) 2026 miculpionier <https://miculpionier.ro> */
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Panel, desktop, windows and popup menus */
+/* Top panel */
+.xfce-panel-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: var(--panel-h);
+  padding: 0 2px;
+  background: var(--panel-bg);
+  color: var(--panel-fg);
+  border-bottom: 1px solid var(--panel-border);
+  font-size: calc(var(--ui-font) - 1px);
+}
+.panel-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: calc(var(--panel-h) - 2px);
+  padding: 0 7px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.panel-btn.apps,
+.panel-btn.actions,
+.panel-clock,
+.panel-sep {
+  flex-shrink: 0;
+}
+.panel-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.panel-btn[aria-expanded="true"] {
+  background: var(--selected);
+  color: var(--selected-fg);
+}
+.panel-sep {
+  width: 1px;
+  height: 16px;
+  margin: 0 3px;
+  background: rgba(255, 255, 255, 0.15);
+}
+.task-scroll-container {
+  display: flex;
+  align-items: stretch;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.tasklist {
+  display: flex;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.tasklist::-webkit-scrollbar {
+  display: none;
+}
+.task-scroll-arrow {
+  display: flex;
+  flex: 0 0 20px;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: calc(var(--panel-h) - 2px);
+  align-self: center;
+  padding: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.26);
+  color: var(--panel-fg);
+}
+/* A drawn chevron sits on the true centre of the button; a text glyph
+   follows the font baseline and lands low. */
+.task-scroll-arrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+}
+.task-scroll-arrow.left::before {
+  margin-left: 3px;
+  transform: rotate(-135deg);
+}
+.task-scroll-arrow.right::before {
+  margin-right: 3px;
+  transform: rotate(45deg);
+}
+.task-scroll-arrow:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.18);
+}
+.task-scroll-arrow:disabled {
+  color: rgba(255, 255, 255, 0.42);
+}
+.task-scroll-arrow[hidden] {
+  display: none;
+}
+.task {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  max-width: 220px;
+  height: calc(var(--panel-h) - 2px);
+  padding: 0 7px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.task:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.task.active {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 -2px 0 var(--selected);
+}
+.task.minimized .task-label {
+  opacity: 0.7;
+}
+.task-label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.panel-spacer {
+  flex: 1 1 auto;
+}
+.panel-clock {
+  flex: 0 0 auto;
+  padding: 0 6px;
+  font-variant-numeric: tabular-nums;
+}
+/* Desktop */
+.desktop {
+  position: fixed;
+  inset: var(--panel-h) 0 0 0;
+}
+.desktop:focus {
+  outline: none;
+}
+.desktop-icons {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px;
+  height: 100%;
+  padding: 12px;
+}
+.desk-icon .icon {
+  width: var(--desk-icon);
+  height: var(--desk-icon);
+}
+.desk-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: calc(var(--desk-icon) + 44px);
+  padding: 6px 4px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: #ffffff;
+}
+.desk-label {
+  font-size: calc(var(--ui-font) - 1px);
+  text-align: center;
+  text-shadow: 0 1px 2px #000, 0 0 4px #000;
+}
+.desk-icon:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+.desk-icon.selected {
+  background: rgba(57, 142, 231, 0.45);
+  border-color: rgba(57, 142, 231, 0.9);
+}
+.wm-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* Dock (bottom panel, hides while a window is maximized) */
+.xfce-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 900;
+  transform: translateX(-50%);
+  transition: transform 0.2s ease;
+}
+.xfce-dock.autohide {
+  transform: translate(-50%, 100%);
+}
+.xfce-dock.autohide.peek,
+.xfce-dock.autohide:focus-within {
+  transform: translate(-50%, 0);
+}
+:root.no-dock-shadows .dock-bar {
+  box-shadow: none;
+}
+.dock-bar {
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 2px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-bottom: 0;
+}
+.dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.dock-btn .icon {
+  width: 36px;
+  height: 36px;
+}
+.dock-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.dock-btn[aria-expanded="true"] {
+  background: var(--selected);
+}
+.dock-sep {
+  width: 1px;
+  height: 32px;
+  margin: 0 4px;
+  background: rgba(255, 255, 255, 0.15);
+}
+.dock-reveal {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  z-index: 899;
+}
+/* Windows (xfwm4, Greybird) */
+/* The frame is drawn by the theme images: rounded top corners come from
+   the corner images, the 1px edge from the frame colour. The window itself
+   has no background, so the transparent corner pixels stay transparent. */
+.xfwm {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  min-width: 240px;
+  color: var(--gtk-fg);
+  filter: drop-shadow(0 3px 7px rgba(0, 0, 0, 0.5));
+  pointer-events: auto;
+}
+.xfwm:not(.active) {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  opacity: var(--inactive-opacity);
+}
+.xfwm.moving {
+  opacity: var(--move-opacity);
+}
+.xfwm.resizing {
+  opacity: var(--resize-opacity);
+}
+:root.no-shadows .xfwm {
+  filter: none;
+}
+.tile-preview {
+  position: absolute;
+  z-index: 4000;
+  border: 2px solid var(--selected);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--selected) 25%, transparent);
+  pointer-events: none;
+}
+.xfwm:focus {
+  outline: none;
+}
+/* Greybird's corner images are a hard 1-bit staircase that fringes over the
+   wallpaper. The frame is drawn here instead: the frame colour as a 1px
+   border with an antialiased radius, and the Greybird title gradient clipped
+   inside it (shifted by 1px, since the border replaces its first row). */
+.xfwm-titlebar {
+  display: flex;
+  align-items: center;
+  flex: 0 0 24px;
+  height: 24px;
+  padding: 0 4px;
+  border: 1px solid var(--frame);
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  background-clip: padding-box;
+  user-select: none;
+  touch-action: none;
+}
+/* Greybird title bar colours, drawn as gradients so they stay sharp at any scale */
+:root[data-theme="light"] .xfwm-titlebar {
+  background-image: linear-gradient(#fcfcfc, #fcfcfc 1px, #f0f0f0 1px, #e8e8e8);
+  --wbtn-fg: #a8a8a8;
+  --wbtn-hover: #1a5fb4;
+  --wbtn-press: #1e5a99;
+}
+:root[data-theme="light"] .xfwm.active .xfwm-titlebar {
+  background-image: linear-gradient(#ffffff, #ffffff 1px, #ececec 1px, #dfdfdf);
+  --wbtn-fg: #5f5f5f;
+}
+:root[data-theme="dark"] .xfwm-titlebar {
+  background-image: linear-gradient(#3a3d3e, #3a3d3e 1px, #333637 1px, #333637);
+  --wbtn-fg: #8a8c8c;
+  --wbtn-hover: #67c1ff;
+  --wbtn-press: #4a9be8;
+}
+:root[data-theme="dark"] .xfwm.active .xfwm-titlebar {
+  background-image: linear-gradient(#414343, #414343 1px, #3b3e3f 1px, #3b3e3f);
+  --wbtn-fg: #e5e5e5;
+}
+:root[data-theme="contrast"] .xfwm-titlebar {
+  background: #000000;
+  border-width: 2px;
+  --wbtn-fg: #ffffff;
+  --wbtn-hover: #ffff00;
+  --wbtn-press: #ffff00;
+}
+:root[data-theme="contrast"] .xfwm.active .xfwm-titlebar {
+  background: #ffff00;
+  --wbtn-fg: #000000;
+  --wbtn-hover: #444444;
+  --wbtn-press: #444444;
+}
+.xfwm-buttons {
+  display: flex;
+  gap: 0;
+  flex: 0 0 auto;
+}
+.xfwm-buttons.left {
+  margin-right: 4px;
+}
+.xfwm-buttons.right {
+  margin-left: 4px;
+}
+/* Window buttons: transparent SVG glyphs, inlined as data so masks also work from file://, coloured by the theme */
+.wbtn {
+  position: relative;
+  display: inline-block;
+  width: 24px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background-color: transparent;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.wbtn::before,
+.wbtn-glyph {
+  content: "";
+  position: absolute;
+  inset: 3px 4px;
+  background-color: var(--wbtn-fg, currentColor);
+  transition: background-color 100ms ease;
+  -webkit-mask: var(--glyph) center / 16px 16px no-repeat;
+  mask: var(--glyph) center / 16px 16px no-repeat;
+}
+/* Make title-bar glyphs easier to distinguish on hover. */
+:root.button-hover-highlight .wbtn:hover {
+  background-color: color-mix(in srgb, var(--wbtn-hover, currentColor) 24%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wbtn-hover, currentColor) 55%, transparent);
+}
+:root.button-hover-highlight .wbtn-close:hover {
+  background-color: rgba(211, 59, 59, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(211, 59, 59, 0.65);
+}
+.wbtn:focus-visible {
+  outline: 2px solid var(--wbtn-hover, currentColor);
+  outline-offset: 1px;
+}
+.wbtn:hover::before {
+  background-color: var(--wbtn-hover, currentColor);
+}
+.wbtn:active::before {
+  background-color: var(--wbtn-press, currentColor);
+}
+.wbtn-close:hover::before {
+  background-color: #d33b3b;
+}
+.wbtn-close:active::before {
+  background-color: #a52a2a;
+}
+.wbtn.app-icon:hover {
+  filter: brightness(1.15);
+}
+.wbtn.app-icon {
+  background-size: 16px 16px;
+}
+.wbtn.app-icon::before {
+  display: none;
+}
+.wbtn-menu { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6h8l-4 5z'/%3E%3C/svg%3E"); }
+.wbtn-hide { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='4' y='10' width='8' height='2' rx='0.5'/%3E%3C/svg%3E"); }
+.wbtn-maximize { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 4h2v3h3v2H9v3H7V9H4V7h3z'/%3E%3C/svg%3E"); }
+.wbtn-close { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 3.1 8 6.6l3.5-3.5 1.4 1.4L9.4 8l3.5 3.5-1.4 1.4L8 9.4l-3.5 3.5-1.4-1.4L6.6 8 3.1 4.5z'/%3E%3C/svg%3E"); }
+.wbtn-shade { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 10h8L8 5z'/%3E%3C/svg%3E"); }
+.xfwm.shaded .wbtn-shade { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6h8l-4 5z'/%3E%3C/svg%3E"); }
+.xfwm-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-top: 2px;
+  text-align: center;
+  font-size: var(--title-size);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+:root[data-theme="light"] .xfwm-title {
+  color: #bbbbbb;
+  text-shadow: 0 1px 0 #ececec;
+}
+:root[data-theme="light"] .xfwm.active .xfwm-title {
+  color: #686868;
+}
+:root[data-theme="dark"] .xfwm-title {
+  color: #bbbbbb;
+}
+:root[data-theme="dark"] .xfwm.active .xfwm-title {
+  color: #ffffff;
+}
+:root[data-theme="contrast"] .xfwm-title {
+  color: #ffffff;
+}
+:root[data-theme="contrast"] .xfwm.active .xfwm-title {
+  color: #000000;
+}
+:root[data-title-align="left"] .xfwm-title {
+  text-align: left;
+}
+:root[data-title-align="right"] .xfwm-title {
+  text-align: right;
+}
+.xfwm-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--frame);
+  border-top: 0;
+  background: var(--gtk-bg);
+}
+.xfwm-grip {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+  cursor: var(--cur-nwse);
+  touch-action: none;
+}
+.xfwm.maximized {
+  left: 0 !important;
+  top: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  filter: none;
+}
+.xfwm.maximized .xfwm-body {
+  border: 0;
+}
+.xfwm.maximized .xfwm-grip {
+  display: none;
+}
+.xfwm.maximized .xfwm-titlebar {
+  border-left: 0;
+  border-right: 0;
+  border-radius: 0;
+}
+.xfwm.shaded {
+  height: auto !important;
+}
+.xfwm.shaded .xfwm-titlebar {
+  border-bottom: 1px solid var(--frame);
+  border-radius: 6px;
+}
+.xfwm.maximized.shaded .xfwm-titlebar {
+  border-radius: 0;
+}
+.xfwm.shaded .xfwm-body,
+.xfwm.shaded .xfwm-grip {
+  display: none;
+}
+.xfwm.fullscreen {
+  position: fixed;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 5000 !important;
+  filter: none;
+}
+.xfwm.fullscreen .xfwm-body {
+  border: 0;
+}
+.xfwm.fullscreen .xfwm-titlebar {
+  display: none;
+}
+/* Popup menus */
+.menu-popup {
+  position: fixed;
+  z-index: 6000;
+  min-width: 200px;
+  padding: 4px 0;
+  background: var(--gtk-base);
+  color: var(--gtk-fg);
+  border: 1px solid var(--gtk-border);
+  border-radius: 3px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  font-family: var(--ui);
+  font-size: var(--ui-font);
+  opacity: var(--popup-opacity);
+}
+:root.no-popup-shadows .menu-popup {
+  box-shadow: none;
+}
+.menu-popup:focus {
+  outline: none;
+}
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 26px;
+  padding: 3px 12px 3px 8px;
+  white-space: nowrap;
+}
+.menu-arrow {
+  width: 0;
+  height: 0;
+  margin-left: 16px;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 5px solid currentColor;
+}
+.menu-item:focus,
+.menu-item:hover {
+  background: var(--selected);
+  color: var(--selected-fg);
+  outline: none;
+}
+.menu-item.disabled {
+  color: var(--gtk-dim);
+  opacity: 0.6;
+  cursor: var(--cur-default);
+}
+.menu-item.disabled:focus,
+.menu-item.disabled:hover {
+  background: rgba(127, 127, 127, 0.2);
+  color: var(--gtk-fg);
+}
+.menu-icon {
+  display: inline-flex;
+  justify-content: center;
+  width: 16px;
+}
+.menu-label {
+  flex: 1 1 auto;
+}
+.check {
+  width: 14px;
+  height: 14px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+}
+.check.on {
+  background: currentColor;
+  box-shadow: inset 0 0 0 2px var(--gtk-base);
+}
+.menu-item:focus .check.on,
+.menu-item:hover .check.on {
+  box-shadow: inset 0 0 0 2px var(--selected);
+}
+.menu-sep {
+  height: 1px;
+  margin: 4px 0;
+  background: var(--gtk-border);
+}

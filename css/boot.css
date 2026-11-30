@@ -1,0 +1,430 @@
+/* Copyright (C) 2026 miculpionier <https://miculpionier.ro> */
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Console, firmware, boot menu and GRUB screens */
+.brick {
+  user-select: text;
+  -webkit-user-select: text;
+  -webkit-tap-highlight-color: transparent;
+}
+.brick ::selection {
+  background: #aaa;
+  color: #000;
+}
+.vt-newt ::selection {
+  background: #000;
+  color: #aaa;
+}
+.brick.on {
+  opacity: 1;
+}
+.brick.fading {
+  opacity: 0;
+  transition-duration: 0.4s;
+}
+.vt {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.vt-console {
+  padding: 0.25em 0.5ch;
+}
+.vt-log {
+  height: 100%;
+  overflow: hidden;
+}
+.vt-row {
+  min-height: 1.25em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.vt-ok {
+  color: #55ff55;
+}
+.vt-bold {
+  color: #fff;
+}
+.vt-note {
+  margin-top: 1.25em;
+  color: #8a8a8a;
+}
+.vt-cursor {
+  animation: vt-blink 1s steps(1) infinite;
+}
+@keyframes vt-blink {
+  50% {
+    opacity: 0;
+  }
+}
+/* Firmware splash */
+.vt-post {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.post-logo {
+  color: #fff;
+  font-size: 3.2em;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1.2;
+}
+.post-sub {
+  margin-top: 0.5em;
+}
+.post-keys {
+  position: absolute;
+  right: 0;
+  bottom: 1.5em;
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 8ch;
+}
+.post-key {
+  all: unset;
+  color: #fff;
+  cursor: var(--cur-pointer);
+}
+.post-key:hover {
+  text-decoration: underline;
+}
+/* Setup Utility: blue title band and tabs, grey page, help pane on the
+   right, as in the classic text-mode firmware setup screens */
+.vt-setup {
+  display: flex;
+  flex-direction: column;
+  background: #c0c0c0;
+  color: #000;
+}
+.su-head,
+.su-foot {
+  flex: 0 0 auto;
+  background: #0000aa;
+  color: #fff;
+}
+.su-title,
+.su-foot {
+  text-align: center;
+}
+.su-tabs {
+  display: flex;
+  padding: 0 1ch;
+}
+.su-tab {
+  all: unset;
+  padding: 0 1ch;
+  color: #fff;
+  white-space: pre;
+  cursor: var(--cur-pointer);
+}
+.su-tab.selected {
+  background: #c0c0c0;
+  color: #0000aa;
+}
+.su-body {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0.625em 0;
+}
+.su-left {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 2ch;
+  overflow: hidden;
+}
+.su-right {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  width: min(28ch, 36%);
+  padding: 0 1ch 0 1.5ch;
+  border-left: 0.1em solid #0000aa;
+  color: #0000aa;
+}
+.su-help {
+  min-height: 5em;
+}
+.su-keys {
+  padding-top: 0.625em;
+  border-top: 0.1em solid #0000aa;
+}
+.su-row {
+  display: flex;
+  gap: 2ch;
+  min-height: 1.25em;
+  white-space: pre;
+}
+/* Headings are bold black and never highlight; only the blue labels
+   can be selected. */
+.su-heading {
+  color: #000;
+  font-weight: 700;
+}
+.su-heading:not(:first-child):not(:empty) {
+  margin-top: 0.625em;
+}
+.su-info {
+  padding-left: 2ch;
+}
+.su-item {
+  padding-left: 2ch;
+}
+.su-label {
+  flex: 0 0 26ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.su-item .su-label {
+  color: #0000aa;
+}
+.su-item {
+  cursor: var(--cur-pointer);
+}
+.su-item.selected,
+.su-item.selected .su-label {
+  background: #0000aa;
+  color: #fff;
+}
+/* Popups and the boot menu */
+.fw-shade {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fw-popup,
+.bm-box {
+  box-sizing: border-box;
+  max-width: calc(100% - 4ch);
+  background: #0000aa;
+  color: #fff;
+  border: 0.25em double #fff;
+  box-shadow: 1ch 0.625em 0 #000;
+}
+.fw-popup {
+  width: 50ch;
+  padding: 0 1.5ch 0.625em;
+}
+.fw-popup-title,
+.bm-title {
+  margin: 0 -1.5ch 0.625em;
+  background: #c0c0c0;
+  color: #0000aa;
+  text-align: center;
+}
+.fw-popup p {
+  margin: 0 0 0.625em;
+}
+.fw-popup-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 4ch;
+}
+.fw-button,
+.bm-entry {
+  all: unset;
+  padding: 0 1ch;
+  color: #fff;
+  white-space: pre;
+  cursor: var(--cur-pointer);
+}
+.fw-button.selected,
+.bm-entry.selected {
+  background: #c0c0c0;
+  color: #0000aa;
+}
+.vt-bootmenu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bm-box {
+  width: 46ch;
+  padding: 0 1.5ch 0.625em;
+}
+.bm-list {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.625em;
+}
+.bm-help {
+  color: #c0c0c0;
+  text-align: center;
+}
+/* Text-mode screens have no theme cursor: the mouse shows as a solid
+   character cell, as in mouse-driven text-mode firmware and DOS programs. */
+.brick,
+.brick * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='18'%3E%3Crect x='0.5' y='0.5' width='9' height='17' fill='%23ffffff' fill-opacity='0.85' stroke='%23000000'/%3E%3C/svg%3E") 1 1, default !important;
+}
+/* GRUB text menu, default colors */
+.vt-grub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.grub-title {
+  margin-bottom: 1.25em;
+}
+.grub-menu {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: min(78ch, calc(100% - 2ch));
+  height: 13.75em;
+  padding: 0.5em 0.5ch;
+  border: 0.12em solid #aaa;
+}
+.grub-entry {
+  all: unset;
+  display: block;
+  padding: 0 0.5ch;
+  color: #aaa;
+  font: inherit;
+  white-space: pre;
+  cursor: var(--cur-pointer);
+}
+.grub-entry:focus {
+  outline: none;
+}
+.grub-key {
+  all: unset;
+}
+.grub-editor {
+  height: auto;
+  min-height: 13.75em;
+  overflow: hidden;
+}
+.grub-line {
+  min-height: 1.25em;
+  white-space: pre;
+}
+.grub-cursor {
+  background: #aaa;
+  color: #000;
+}
+.grub-status {
+  box-sizing: border-box;
+  width: min(74ch, calc(100% - 2ch));
+  height: 2.5em;
+  margin-top: 1.25em;
+}
+.grub-entry.selected {
+  background: #aaa;
+  color: #000;
+}
+.grub-help {
+  box-sizing: border-box;
+  width: min(74ch, calc(100% - 2ch));
+  margin-top: 1.25em;
+}
+/* debian-installer on newt: VGA blue screen, grey window with a red title
+   set into the frame, black shadow two columns right and one row down */
+.vt-newt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 1.25em;
+  background: #0000aa;
+}
+.newt-window {
+  box-sizing: border-box;
+  width: min(64ch, calc(100% - 4ch));
+  max-height: calc(100% - 3.75em);
+  padding: 0.625em 1ch;
+  background: #aaa;
+  color: #000;
+  box-shadow: 2ch 1.25em 0 #000;
+}
+.newt-frame {
+  position: relative;
+  padding: 1.25em 1.5ch 0.625em;
+  border: 0.1em solid #fff;
+}
+.newt-title {
+  position: absolute;
+  top: -0.675em;
+  left: 50%;
+  padding: 0;
+  background: #aaa;
+  color: #aa0000;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.newt-line {
+  color: #fff;
+}
+.newt-body p {
+  margin: 0 0 1.25em;
+}
+.newt-indent {
+  padding-left: 4ch;
+}
+.newt-bar {
+  position: relative;
+  height: 1.25em;
+  margin: 0 0 1.25em;
+  background: #0000aa;
+}
+.newt-bar-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  background: #aa0000;
+  transition: width 0.25s linear;
+}
+.newt-bar-pct {
+  position: relative;
+  display: block;
+  color: #fff;
+  text-align: center;
+}
+.newt-body .newt-info {
+  margin: 0;
+}
+.newt-buttons {
+  display: flex;
+  justify-content: space-between;
+}
+.newt-buttons-right {
+  display: flex;
+  gap: 3ch;
+  margin-left: auto;
+}
+.newt-button {
+  all: unset;
+  color: #000;
+  font: inherit;
+  white-space: pre;
+  cursor: var(--cur-pointer);
+}
+.newt-button.selected {
+  background: #aa0000;
+  color: #fff;
+}
+.newt-button:hover:not(.selected) {
+  text-decoration: underline;
+}
+.newt-help {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 0 1ch;
+  color: #fff;
+  white-space: pre;
+  overflow: hidden;
+}
+.about .dialog-buttons {
+  align-self: stretch;
+}

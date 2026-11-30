@@ -1,0 +1,572 @@
+/* Copyright (C) 2026 miculpionier <https://miculpionier.ro> */
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Terminal and game content */
+/* xfce4-terminal */
+.xfterm {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  --term-font: 15px;
+}
+.term-menubar {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 2px;
+  padding: 1px 4px;
+  background: var(--gtk-bg);
+  border-bottom: 1px solid var(--gtk-border);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.menubar-item {
+  padding: 3px 8px;
+  border-radius: 2px;
+  user-select: none;
+}
+.menubar-item:hover,
+:root.kbd .menubar-item:focus,
+.menubar-item[aria-expanded="true"] {
+  background: var(--selected);
+  color: var(--selected-fg);
+  outline: none;
+}
+.term-tabs {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 2px;
+  padding: 3px 4px 0;
+  background: var(--gtk-bg);
+  border-bottom: 1px solid var(--gtk-border);
+  overflow-x: auto;
+}
+.term-tab-wrap {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--gtk-border);
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+  background: rgba(127, 127, 127, 0.15);
+}
+.term-tab-wrap.selected {
+  background: var(--term-bg);
+  color: var(--term-fg);
+}
+.term-tab {
+  padding: 4px 8px;
+  border: 0;
+  background: transparent;
+  white-space: nowrap;
+}
+.term-tab-close {
+  display: inline-flex;
+  padding: 4px;
+  margin-right: 4px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+}
+.term-tab-close:hover {
+  background: rgba(127, 127, 127, 0.3);
+}
+.term-panels {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.vte {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 3px 4px;
+  background: color-mix(in srgb, var(--term-bg) var(--term-alpha), transparent);
+  color: var(--term-fg);
+  font-family: var(--mono);
+  font-size: var(--term-font);
+  line-height: 1.4;
+  font-variant-ligatures: none;
+  cursor: var(--cur-text);
+}
+:root[data-scrollbar="left"] .vte {
+  direction: rtl;
+}
+:root[data-scrollbar="left"] .vte > * {
+  direction: ltr;
+}
+:root[data-scrollbar="hidden"] .vte {
+  scrollbar-width: none;
+}
+:root[data-scrollbar="hidden"] .vte::-webkit-scrollbar {
+  display: none;
+}
+.xfwm[data-app="terminal"] .xfwm-body {
+  background: transparent;
+}
+.vte ::selection {
+  background: var(--term-sel-bg);
+  color: var(--term-sel-fg);
+}
+.vte p,
+.vte ul,
+.vte ol,
+.vte h2,
+.vte h3,
+.vte h4 {
+  margin: 0;
+}
+.vte .prog p {
+  margin-bottom: 0.6em;
+}
+/* Like GTK box spacing: no margin before the first child or after the last */
+.vte .block > :first-child,
+.vte .case > :first-child,
+.gtk-frame-body > :first-child {
+  margin-top: 0;
+}
+.vte .block > :last-child,
+.vte .prog > :last-child,
+.vte .case > :last-child,
+.vte .opts:last-child,
+.gtk-frame-body > :last-child {
+  margin-bottom: 0;
+}
+.vte p:empty {
+  min-height: 1.4em;
+}
+/* Documents and output lines: no preformatted text, everything wraps */
+.doc,
+.out-lines {
+  margin: 0 0 0.6em;
+}
+.doc > :first-child,
+.out-lines > :first-child {
+  margin-top: 0;
+}
+.doc > :last-child {
+  margin-bottom: 0;
+}
+.doc-h {
+  margin: 0.9em 0 0.3em;
+  font-size: inherit;
+  font-weight: 700;
+}
+.doc-p {
+  margin: 0 0 0.6em;
+  overflow-wrap: anywhere;
+}
+.doc-rows {
+  display: grid;
+  grid-template-columns: fit-content(40%) minmax(0, 1fr);
+  column-gap: 2ch;
+  row-gap: 0.15em;
+  margin: 0 0 0.6em;
+}
+.doc-row {
+  display: contents;
+}
+.doc-rows dt {
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+.doc-rows dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.vte .doc-rows dt {
+  color: var(--cyan);
+  font-weight: 400;
+}
+.doc.history .doc-rows dt {
+  color: var(--dim);
+  text-align: right;
+}
+@media (max-width: 36rem) {
+  .doc-rows {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .doc-rows dd {
+    padding-left: 2ch;
+    margin-bottom: 0.3em;
+  }
+  .doc.history .doc-rows {
+    grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  }
+  .doc.history .doc-rows dd {
+    padding-left: 0;
+    margin-bottom: 0;
+  }
+}
+.out-line {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.vte .prog .out-line {
+  margin-bottom: 0;
+}
+.vte a {
+  color: var(--cyan);
+}
+.vte h2:focus,
+.vte h3:focus,
+.block:focus {
+  outline: none;
+}
+.dim { color: var(--dim); }
+.err { color: var(--yellow); }
+.ok { color: var(--green); }
+.b { font-weight: 700; }
+.c-green { color: var(--green); }
+.c-blue { color: var(--blue); }
+.c-red { color: var(--red); }
+.c-yellow { color: var(--yellow); }
+.c-cyan { color: var(--cyan); }
+.shout,
+.upper {
+  text-transform: uppercase;
+}
+:root.no-copy-warnings .warn-text,
+:root.no-copy-warnings .phrase,
+:root.no-copy-warnings .banner {
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* Prompts: a hidden field captures keys, the line and cursor are drawn */
+.prompt {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  min-height: 1.4em;
+  margin: 0;
+}
+.ps {
+  white-space: nowrap;
+}
+.ps-user {
+  color: var(--green);
+  font-weight: 700;
+}
+.ps-path {
+  color: var(--blue);
+  font-weight: 700;
+}
+.ps-prog {
+  color: var(--yellow);
+  font-weight: 700;
+}
+.line-view,
+.echo {
+  flex: 1 1 auto;
+  min-width: 1ch;
+  color: var(--bright);
+  overflow-wrap: anywhere;
+}
+.prompt[data-upper] .line-view {
+  text-transform: uppercase;
+}
+.cursor {
+  outline: 1px solid var(--term-fg);
+  outline-offset: -1px;
+}
+.prompt.focused .cursor {
+  background: var(--term-fg);
+  color: var(--term-bg);
+  outline: 0;
+  animation: blink 1.1s steps(1) infinite;
+}
+.prompt.typing.focused .cursor {
+  animation: none !important;
+}
+:root[data-cursor="ibeam"] .cursor,
+:root[data-cursor="underline"] .cursor {
+  outline: 0;
+  background: transparent;
+  color: inherit;
+}
+:root[data-cursor="ibeam"] .cursor {
+  box-shadow: inset 1px 0 0 var(--term-fg);
+}
+:root[data-cursor="ibeam"] .prompt.focused .cursor {
+  background: transparent;
+  color: inherit;
+  box-shadow: inset 2px 0 0 var(--term-fg);
+}
+:root[data-cursor="underline"] .cursor {
+  box-shadow: inset 0 -1px 0 var(--term-fg);
+}
+:root[data-cursor="underline"] .prompt.focused .cursor {
+  background: transparent;
+  color: inherit;
+  box-shadow: inset 0 -2px 0 var(--term-fg);
+}
+:root.cursor-steady .prompt.focused .cursor {
+  animation: none;
+}
+.cap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  font-size: 16px;
+  cursor: var(--cur-text);
+}
+/* Options, trap lines and checklist items, drawn as terminal text */
+/* Terminal spacing: one gap size, the paragraph gap, between every group */
+.vte .opts,
+.vte .lines,
+.vte .checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.6em;
+}
+/* Quit to shell ends a menu above the prompt, and the menu keeps its gap
+   below. During a mission it sits under the prompt, after the same gap. */
+.vte .opts.quit-below {
+  margin-top: 0.6em;
+}
+.line-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.cols {
+  display: inline;
+}
+.col {
+  display: inline-block;
+  margin-right: 2ch;
+  vertical-align: top;
+}
+.col:last-child {
+  margin-right: 0;
+}
+.col.right {
+  text-align: right;
+}
+.opt,
+.line,
+.chk,
+.qcmd {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+.opt,
+.chk {
+  display: block;
+  width: 100%;
+  min-height: 24px;
+  padding: 1px 2px;
+}
+.opt .key,
+.line .key,
+.chk .key {
+  flex: none;
+  color: var(--yellow);
+  font-weight: 700;
+}
+.opt .note {
+  color: var(--green);
+}
+.opt.danger .lbl {
+  color: var(--red);
+  font-weight: 700;
+}
+.opt.safe .lbl {
+  color: var(--green);
+  font-weight: 700;
+}
+.game-choice-colors-off .opt.danger .lbl,
+.game-choice-colors-off .opt.safe .lbl {
+  color: inherit;
+  font-weight: inherit;
+}
+.chk-mark {
+  font-weight: 700;
+}
+.line {
+  display: flex;
+  gap: 1ch;
+  width: 100%;
+  min-height: 24px;
+  padding: 1px 2px;
+  overflow-wrap: anywhere;
+}
+button.opt:hover,
+:root.kbd .opt:focus-visible,
+button.line:hover,
+:root.kbd .line:focus-visible,
+button.chk:hover,
+:root.kbd .chk:focus-visible,
+button.qcmd:hover,
+:root.kbd .qcmd:focus-visible {
+  background: var(--term-sel-bg);
+  color: var(--term-sel-fg);
+  outline: 2px solid transparent;
+}
+button.opt:hover *,
+:root.kbd .opt:focus-visible *,
+button.line:hover *,
+:root.kbd .line:focus-visible *,
+button.chk:hover *,
+:root.kbd .chk:focus-visible *,
+button.qcmd:hover * {
+  color: var(--term-sel-fg) !important;
+}
+.dead {
+  cursor: var(--cur-text);
+}
+/* Quiz: answers removed by 50:50 and spent lifelines */
+.opt.gone {
+  text-decoration: line-through;
+  opacity: 0.45;
+}
+.opt.used {
+  opacity: 0.55;
+}
+.poll {
+  margin: 0 0 0.5em;
+  white-space: pre;
+  font-variant-ligatures: none;
+}
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.8ch;
+  margin-top: 0.3em;
+  color: var(--dim);
+}
+.qcmd {
+  min-height: 24px;
+  padding: 0 4px;
+  color: var(--dim);
+}
+.qcmd::before {
+  content: "[";
+}
+.qcmd::after {
+  content: "]";
+}
+h3.group {
+  margin-top: 0.5em;
+  color: var(--cyan);
+  font-size: inherit;
+}
+/* Banners: a 72 column rule above and below the title */
+.banner {
+  margin: 0.5em 0 0.7em;
+  font-weight: 700;
+}
+.banner-title {
+  font-size: inherit;
+}
+.banner .box {
+  display: block;
+  margin: 0;
+  font: inherit;
+}
+.box-line {
+  display: block;
+  white-space: nowrap;
+}
+.col-probe {
+  position: absolute;
+  visibility: hidden;
+  white-space: nowrap;
+}
+.banner.red { color: var(--red); }
+.banner.yellow { color: var(--yellow); }
+.banner.green { color: var(--green); }
+.banner.blue { color: var(--blue); }
+.headline {
+  font-weight: 700;
+  color: var(--bright);
+}
+.vte .prog h3 {
+  margin: 0.7em 0 0.2em;
+  font-size: inherit;
+  color: var(--yellow);
+  text-transform: uppercase;
+}
+.vte ul.bul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 0.6em;
+}
+.vte ul.bul li {
+  padding-left: 2ch;
+  text-indent: -2ch;
+  margin-bottom: 0.2em;
+}
+.vte ul.bul li::before {
+  content: "* ";
+  color: var(--red);
+}
+.phrase {
+  padding-left: 2ch;
+  color: var(--yellow);
+  font-weight: 700;
+}
+.timer {
+  color: var(--yellow);
+  font-weight: 700;
+}
+.timer.urgent {
+  color: var(--red);
+}
+.command {
+  color: var(--green);
+  font-weight: 700;
+}
+.scenario {
+  color: var(--cyan);
+}
+.decree .label {
+  color: var(--yellow);
+  font-weight: 700;
+}
+.decree .tr {
+  color: var(--green);
+}
+.case h3 {
+  color: var(--cyan) !important;
+  text-transform: none !important;
+}
+.case h4 {
+  margin: 0.5em 0 0.2em;
+  font-size: inherit;
+  color: var(--yellow);
+}
+.term-table {
+  border-collapse: collapse;
+  margin: 0.3em 0;
+}
+.term-table th,
+.term-table td {
+  padding: 0 2ch 0 0;
+  text-align: left;
+  font-weight: 400;
+  vertical-align: top;
+}
+.term-table thead th {
+  font-weight: 700;
+}
+.case .src,
+.src {
+  color: var(--dim);
+}
+.panic {
+  margin-bottom: 0.5em;
+}

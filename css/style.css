@@ -1,0 +1,14 @@
+/*
+  Bricked: a series of aggressive terminal warnings
+  Copyright (C) 2026 miculpionier <https://miculpionier.ro>
+  SPDX-License-Identifier: GPL-3.0-or-later
+  Keep imports in source order to preserve the cascade.
+*/
+@import url("base.css");
+@import url("desktop.css");
+@import url("terminal.css");
+@import url("dialogs.css");
+@import url("boot.css");
+@import url("settings.css");
+@import url("apps.css");
+@import url("responsive.css");

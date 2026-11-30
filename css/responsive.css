@@ -1,0 +1,82 @@
+/* Copyright (C) 2026 miculpionier <https://miculpionier.ro> */
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Motion, accessibility and responsive adjustments */
+/* The terminal cursor is exempt: its blinking has its own setting in the terminal preferences */
+@media (prefers-reduced-motion: reduce) {
+  :root:not(.ignore-system-motion) *:not(.cursor),
+  :root:not(.ignore-system-motion) *::before,
+  :root:not(.ignore-system-motion) *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .opt:focus-visible,
+  .line:focus-visible,
+  .chk:focus-visible,
+  .qcmd:focus-visible,
+  .menu-item:focus {
+    outline: 2px solid Highlight;
+  }
+  .prompt.focused {
+    outline: 2px solid Highlight;
+  }
+  .wbtn {
+    forced-color-adjust: none;
+  }
+}
+:root.no-compositor .xfwm,
+:root.no-compositor .menu-popup {
+  opacity: 1 !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+:root.no-compositor .dock-bar {
+  box-shadow: none;
+}
+:root.no-compositor .vte {
+  background: var(--term-bg);
+}
+:root.no-effects *:not(.cursor),
+:root.no-effects *::before,
+:root.no-effects *::after {
+  animation: none !important;
+  transition: none !important;
+}
+/* Touch: larger targets for options and prompts */
+@media (pointer: coarse) {
+  .opt,
+  .line,
+  .chk {
+    min-height: 2.6rem;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+  }
+  .qcmd {
+    min-height: 2.6rem;
+  }
+  .prompt {
+    min-height: 2.6rem;
+  }
+  .wbtn {
+    transform: scale(1.25);
+    margin: 0 3px;
+  }
+}
+/* Small screens: windows are maximized and the dock is hidden */
+@media (max-width: 48rem), (max-height: 30rem) {
+  .panel-label,
+  .task-label {
+    display: none;
+  }
+  .xfce-dock,
+  .dock-reveal {
+    display: none;
+  }
+  .thunar-places {
+    display: none;
+  }
+}
+.wall-picker .wall-contest-hint {
+  margin-bottom: 0;
+}
